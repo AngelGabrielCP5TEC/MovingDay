@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0kwf4r1hyuky"]
+
+[ext_resource type="PackedScene" uid="uid://dklk655f2hdho" path="res://Scenes/UI/ObjectHUD.tscn" id="1_omqfp"]
+[ext_resource type="Script" uid="uid://dcdcaetqkpoh5" path="res://Scripts/UI/HUDController.gd" id="2_qc5w2"]
+[ext_resource type="PackedScene" uid="uid://bhh1jb0oss3oc" path="res://Scenes/UI/EnviromentHUD.tscn" id="3_xaom8"]
+[ext_resource type="PackedScene" uid="uid://cav21t0jeya3b" path="res://Scenes/UI/InteractionHUD.tscn" id="4_4bm6u"]
+[ext_resource type="Texture2D" uid="uid://co0rrar4bep6m" path="res://Assets/Textures/HUD/pixil-frame-0.png" id="5_ykvyr"]
+
+[node name="HUD" type="CanvasLayer" unique_id=735368114]
+script = ExtResource("2_qc5w2")
+
+[node name="Interface" type="Control" parent="." unique_id=321771045]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EnviromentHud" parent="Interface" unique_id=979752918 instance=ExtResource("3_xaom8")]
+layout_mode = 0
+
+[node name="ObjectHUD" parent="Interface" unique_id=938364140 instance=ExtResource("1_omqfp")]
+layout_mode = 1
+offset_top = 51.0
+offset_bottom = 51.0
+
+[node name="InteractionHUD" parent="Interface" unique_id=208721092 instance=ExtResource("4_4bm6u")]
+layout_mode = 1
+offset_top = -40.0
+offset_bottom = -40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=213363209]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ykvyr")

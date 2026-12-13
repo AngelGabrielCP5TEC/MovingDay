@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dcya8v077d4ia"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_voivm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qc737"]
+
+[node name="TestWall" type="StaticBody3D" unique_id=2043027612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+collision_layer = 4
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=686467246]
+transform = Transform3D(5, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0)
+layers = 4
+mesh = SubResource("BoxMesh_voivm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2069181910]
+transform = Transform3D(5, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_qc737")

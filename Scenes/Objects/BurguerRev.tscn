@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c2n8mbc582t6n"]
+
+[ext_resource type="PackedScene" uid="uid://copi44n3p4s1c" path="res://Scenes/Objects/ObjectM.tscn" id="1_gv4xr"]
+[ext_resource type="Script" uid="uid://cix4ixkfstlob" path="res://Scripts/Objects/Burger.gd" id="2_frnci"]
+[ext_resource type="Script" uid="uid://cl5o2c35nugpl" path="res://Scripts/Revolucion/burguer_rev.gd" id="3_xbcsr"]
+[ext_resource type="Texture2D" uid="uid://d2qhatj2idfx" path="res://Assets/Textures/Revolucion/bur_rev_texture_4.png" id="4_gv4xr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub0k5"]
+
+[node name="Burguer_rev" unique_id=266873408 instance=ExtResource("1_gv4xr")]
+script = ExtResource("2_frnci")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=235705194]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_ub0k5")
+
+[node name="Burguer_rev" type="MeshInstance3D" parent="." index="1" unique_id=1164727619]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("3_xbcsr")
+textura = ExtResource("4_gv4xr")

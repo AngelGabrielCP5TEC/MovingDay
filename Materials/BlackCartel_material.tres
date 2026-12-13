@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://1qqpefq20tol"]
+
+[ext_resource type="Texture2D" uid="uid://4v60pt5k02wd" path="res://Assets/Textures/Objects/cartel_hamburgesa.png" id="1_hrohm"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 0.31764707)
+albedo_texture = ExtResource("1_hrohm")

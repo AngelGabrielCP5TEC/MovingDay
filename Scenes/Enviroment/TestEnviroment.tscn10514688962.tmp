@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://pv4u5gakv4vp"]
+
+[ext_resource type="PackedScene" uid="uid://bjpm87ks022or" path="res://Scenes/Player/Player.tscn" id="1_23hvu"]
+[ext_resource type="Material" uid="uid://bok2khfp0gmau" path="res://Materials/LoadZone_material.tres" id="1_p6yen"]
+[ext_resource type="Material" uid="uid://dkwuq603t10f5" path="res://Materials/DiscardZone_material.tres" id="2_oyhst"]
+[ext_resource type="PackedScene" uid="uid://bes7vkdhjrtbh" path="res://Scenes/Objects/Box.tscn" id="3_oyhst"]
+[ext_resource type="PackedScene" uid="uid://dcya8v077d4ia" path="res://Scenes/Props/test_wall.tscn" id="4_d3jrg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ub0k5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7yla"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7yla"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6fxcj"]
+material = ExtResource("2_oyhst")
+
+[node name="TestEnviroment" type="Node3D" unique_id=601047768]
+
+[node name="Player" parent="." unique_id=905873060 instance=ExtResource("1_23hvu")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010807514, 0, 0.0073207617)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=241266606]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=365224342]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ub0k5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1820760427]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_b7yla")
+
+[node name="ZoneA" type="MeshInstance3D" parent="." unique_id=2061305110]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 8, -10, 0.5, 0)
+material_override = ExtResource("1_p6yen")
+mesh = SubResource("BoxMesh_b7yla")
+
+[node name="ZoneB" type="MeshInstance3D" parent="." unique_id=378332788]
+transform = Transform3D(8, 0, 0, 0, 3.9999998, 0, 0, 0, 7.9999995, 10, 2, 0)
+mesh = SubResource("BoxMesh_6fxcj")
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=1480649239]
+
+[node name="TestWall" parent="Obstacles" unique_id=2043027612 instance=ExtResource("4_d3jrg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7)
+
+[node name="Boxes" type="Node3D" parent="." unique_id=1240218207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.030045, 0.97177505, 2.0377593)
+
+[node name="ObjectM" parent="Boxes" unique_id=266873408 instance=ExtResource("3_oyhst")]
+collision_layer = 1
+collision_mask = 1
+
+[node name="ObjectM2" parent="Boxes" unique_id=324309910 instance=ExtResource("3_oyhst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3846035, 1.6530652, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="ObjectM3" parent="Boxes" unique_id=1179799208 instance=ExtResource("3_oyhst")]
+transform = Transform3D(0.9369348, 0, -0.34950405, 0, 1, 0, 0.34950405, 0, 0.9369348, -0.63068867, 1.785325, -3.0037122)
+collision_layer = 1
+collision_mask = 1
+
+[node name="ObjectM4" parent="Boxes" unique_id=1119879157 instance=ExtResource("3_oyhst")]
+transform = Transform3D(0.9369348, 0, -0.34950405, 0, 1, 0, 0.34950405, 0, 0.9369348, 5.5728655, 1.785325, 2.2712173)
+collision_layer = 1
+collision_mask = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=471127515]
+transform = Transform3D(1, 0, 0, 0, 0.88960725, 0.45672637, 0, -0.45672637, 0.88960725, -608.90985, 3.2016644, 8.755216)

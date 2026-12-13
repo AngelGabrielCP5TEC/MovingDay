@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://3cy30l74fb8s"]
+
+[ext_resource type="ArrayMesh" uid="uid://tfh6657chjxy" path="res://Assets/Models/Enviroment/Park_Bench/model.obj" id="1_f5epw"]
+
+[node name="Model" type="MeshInstance3D" unique_id=1063751044]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("1_f5epw")

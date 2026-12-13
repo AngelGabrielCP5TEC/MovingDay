@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://copi44n3p4s1c"]
+
+[node name="ObjectM" type="RigidBody3D" unique_id=266873408 groups=["deliverable_objects"]]
+collision_layer = 2
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=235705194]

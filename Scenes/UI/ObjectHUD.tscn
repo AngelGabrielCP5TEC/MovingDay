@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dklk655f2hdho"]
+
+[ext_resource type="Script" uid="uid://c36tplgjm3k6t" path="res://Scripts/UI/ObjectHUD.gd" id="1_1c1ft"]
+
+[node name="ObjectHUD" type="Control" unique_id=938364140]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_1c1ft")
+
+[node name="ObjectInfo" type="PanelContainer" parent="." unique_id=1552259299]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="ObjectInfo" unique_id=122017104]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ObjectName" type="Label" parent="ObjectInfo/Content" unique_id=1929676913]
+layout_mode = 2
+text = "Nombre de Objeto"

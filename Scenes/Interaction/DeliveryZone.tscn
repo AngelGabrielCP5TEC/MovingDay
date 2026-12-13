@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmm4tdd2irui8"]
+
+[ext_resource type="Script" uid="uid://scpeuo5v3ewg" path="res://Scripts/Interaction/DeliveryZone.gd" id="1_8yx47"]
+[ext_resource type="Material" uid="uid://dkwuq603t10f5" path="res://Materials/DeliveryZone_material.tres" id="2_osli8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub0k5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6c1v5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7yla"]
+material = SubResource("StandardMaterial3D_6c1v5")
+
+[node name="DeliveryZone" type="Area3D" unique_id=266989768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6033684, 0)
+collision_layer = 0
+script = ExtResource("1_8yx47")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976677498]
+transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0)
+shape = SubResource("BoxShape3D_ub0k5")
+debug_color = Color(0.8093819, 0.71023977, 0, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=321298401]
+transform = Transform3D(8, 0, 0, 0, 0.05, 0, 0, 0, 8, 0, -1.475, 0)
+material_override = ExtResource("2_osli8")
+mesh = SubResource("BoxMesh_b7yla")

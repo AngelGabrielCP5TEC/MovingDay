@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://k86c5pkpdf80"]
+
+[ext_resource type="PackedScene" uid="uid://cdywbcunr2jx1" path="res://Assets/Models/Enviroment/Open Truck by yang leo - a9BBXYUpw2g.glb" id="1_ud77g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4y1qh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yv0lp"]
+size = Vector3(1, 1.355957, 1)
+
+[node name="Node3D" type="Node3D" unique_id=332734591]
+
+[node name="Open Truck by yang leo - a9BBXYUpw2g" parent="." unique_id=183584609 instance=ExtResource("1_ud77g")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=488620459]
+
+[node name="Collision_Down" type="CollisionShape3D" parent="StaticBody3D" unique_id=403806006]
+transform = Transform3D(5.8, 0, 0, 0, 1.9, 0, 0, 0, 3.1, 0.39, -0.417, 0.35)
+shape = SubResource("BoxShape3D_4y1qh")
+
+[node name="Collision_Top" type="CollisionShape3D" parent="StaticBody3D" unique_id=732267040]
+transform = Transform3D(5.8, 0, 0, 0, 0.6, 0, 0, 0, 3, 0.38968325, 2.0749798, 0.371768)
+shape = SubResource("BoxShape3D_4y1qh")
+
+[node name="Collision_Front" type="CollisionShape3D" parent="StaticBody3D" unique_id=819823789]
+transform = Transform3D(1.4, 0, 0, 0, 1.8, 0, 0, 0, 3, -3.2122972, -0.16921973, 0.3699999)
+shape = SubResource("BoxShape3D_yv0lp")
+
+[node name="Collision_Midle" type="CollisionShape3D" parent="StaticBody3D" unique_id=12691824]
+transform = Transform3D(2.3, 0, 0, 0, 2.5, 0, 0, 0, 3, -1.3598993, 0.27572656, 0.3699999)
+shape = SubResource("BoxShape3D_yv0lp")
+
+[node name="Collision_Botton" type="CollisionShape3D" parent="StaticBody3D" unique_id=1137045361]
+transform = Transform3D(0.9, 0, 0, 0, 2.5, 0, 0, 0, 3, 2.8172355, 0.27572656, 0.3699999)
+shape = SubResource("BoxShape3D_yv0lp")
+
+[node name="Collision_Wall" type="CollisionShape3D" parent="StaticBody3D" unique_id=170171284]
+transform = Transform3D(4.515, 0, 0, 0, 2.5, 0, 0, 0, 0.505, 1.042794, 0.27572656, 1.608511)
+shape = SubResource("BoxShape3D_yv0lp")

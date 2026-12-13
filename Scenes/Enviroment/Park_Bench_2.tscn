@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dkbn7hvm8cl8v"]
+
+[ext_resource type="ArrayMesh" uid="uid://tfh6657chjxy" path="res://Assets/Models/Enviroment/Park_Bench/model.obj" id="1_02lc2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub0k5"]
+
+[node name="Park_Bench" type="StaticBody3D" unique_id=351345738]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=672547904]
+transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0, 0, 0)
+mesh = ExtResource("1_02lc2")
+
+[node name="Collision_Table" type="CollisionShape3D" parent="." unique_id=1373681038]
+transform = Transform3D(0.9, 0, 0, 0, 0.53, 0, 0, 0, 1.42, -0.01, 0, 0)
+shape = SubResource("BoxShape3D_ub0k5")
+
+[node name="Collision_Sit" type="CollisionShape3D" parent="." unique_id=2033570753]
+transform = Transform3D(1.7, 0, 0, 0, 0.4, 0, 0, 0, 1.42, -0.01, -0.32, 0)
+shape = SubResource("BoxShape3D_ub0k5")

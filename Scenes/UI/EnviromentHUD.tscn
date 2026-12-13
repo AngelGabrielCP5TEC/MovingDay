@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bhh1jb0oss3oc"]
+
+[ext_resource type="Script" uid="uid://x8sfwpku578r" path="res://Scripts/UI/EnviromentHUD.gd" id="1_iwnnb"]
+
+[node name="EnviromentHud" type="Control" unique_id=979752918]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_iwnnb")
+
+[node name="DeliveryInfo" type="PanelContainer" parent="." unique_id=1432322042]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="DeliveryInfo" unique_id=1950564222]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SectionTitle" type="Label" parent="DeliveryInfo/Content" unique_id=398326473]
+layout_mode = 2
+text = "Progreso de mudanza"
+
+[node name="DeliveredCount" type="Label" parent="DeliveryInfo/Content" unique_id=1957793691]
+layout_mode = 2
+text = "Progreso: 0 / 0"

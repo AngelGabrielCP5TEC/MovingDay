@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkfer557oaof3"]
+
+[ext_resource type="PackedScene" uid="uid://copi44n3p4s1c" path="res://Scenes/Objects/ObjectM.tscn" id="1_3lsp3"]
+[ext_resource type="Script" uid="uid://b61ci4qru241m" path="res://Scripts/Objects/BottleKetchup.gd" id="2_kc1kj"]
+[ext_resource type="Script" uid="uid://bluk12lvqb2j4" path="res://Scripts/Revolucion/bottleKetchup_rev.gd" id="3_kc1kj"]
+[ext_resource type="Texture2D" uid="uid://bxxoekbp1v0qt" path="res://Assets/Textures/Revolucion/fondoAmarillo.png" id="4_5j342"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xd2jx"]
+
+[node name="BottleKetchupRev" unique_id=266873408 instance=ExtResource("1_3lsp3")]
+script = ExtResource("2_kc1kj")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=235705194]
+transform = Transform3D(0.15, 0, 0, 0, 0.4, 0, 0, 0, 0.15, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_xd2jx")
+
+[node name="BottleKetchup" type="MeshInstance3D" parent="." index="1" unique_id=2058369562]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+script = ExtResource("3_kc1kj")
+textura = ExtResource("4_5j342")

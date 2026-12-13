@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7sw5uyd18on0"]
+
+[ext_resource type="PackedScene" uid="uid://copi44n3p4s1c" path="res://Scenes/Objects/ObjectM.tscn" id="1_dkpt3"]
+[ext_resource type="Script" uid="uid://cix4ixkfstlob" path="res://Scripts/Objects/Burger.gd" id="2_qf8bk"]
+[ext_resource type="PackedScene" uid="uid://dxxp6vtmsub1x" path="res://Assets/Models/ObjectsM/Burger.fbx" id="2_t58ym"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t58ym"]
+
+[node name="Burger" unique_id=266873408 instance=ExtResource("1_dkpt3")]
+script = ExtResource("2_qf8bk")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=235705194]
+transform = Transform3D(0.36, 0, 0, 0, 0.27, 0, 0, 0, 0.36, 0, 0.036, 0)
+shape = SubResource("BoxShape3D_t58ym")
+
+[node name="BurgerModel" parent="." index="1" unique_id=197282647 instance=ExtResource("2_t58ym")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)

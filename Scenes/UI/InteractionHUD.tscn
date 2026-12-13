@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cav21t0jeya3b"]
+
+[ext_resource type="Script" uid="uid://cwdvd7gb32yei" path="res://Scripts/UI/InteractionHUD.gd" id="1_0jmr0"]
+[ext_resource type="PackedScene" uid="uid://4rejyak4fd1b" path="res://Scenes/UI/ActionEntry.tscn" id="2_xub16"]
+
+[node name="InteractionHUD" type="Control" unique_id=208721092]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+script = ExtResource("1_0jmr0")
+
+[node name="InteractionInfo" type="PanelContainer" parent="." unique_id=1530044104]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ActionsContainer" type="VBoxContainer" parent="InteractionInfo" unique_id=1943337002]
+layout_mode = 2
+
+[node name="ActionEntry" parent="InteractionInfo/ActionsContainer" unique_id=97083664 instance=ExtResource("2_xub16")]
+layout_mode = 2

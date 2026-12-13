@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://2r2rof6g63yh"]
+
+[ext_resource type="PackedScene" uid="uid://0kwf4r1hyuky" path="res://Scenes/UI/HUD.tscn" id="1_1da10"]
+[ext_resource type="Script" uid="uid://bx5epmdl1qro0" path="res://Scripts/Interaction/DeliveryManager.gd" id="2_h443k"]
+[ext_resource type="PackedScene" uid="uid://bmm4tdd2irui8" path="res://Scenes/Interaction/DeliveryZone.tscn" id="3_qkunt"]
+[ext_resource type="PackedScene" uid="uid://bjpm87ks022or" path="res://Scenes/Player/Player.tscn" id="4_mqr4q"]
+[ext_resource type="Material" uid="uid://bok2khfp0gmau" path="res://Materials/LoadZone_material.tres" id="5_dwaka"]
+[ext_resource type="PackedScene" uid="uid://bes7vkdhjrtbh" path="res://Scenes/Objects/Box.tscn" id="7_43nsw"]
+[ext_resource type="PackedScene" uid="uid://k86c5pkpdf80" path="res://Scenes/ObjectsEnviroment/FoodTrock.tscn" id="8_h443k"]
+[ext_resource type="PackedScene" uid="uid://c2n8mbc582t6n" path="res://Scenes/Objects/BurguerRev.tscn" id="9_43nsw"]
+[ext_resource type="PackedScene" uid="uid://bau3jbdm5tjao" path="res://Scenes/Objects/BottleKetchup.tscn" id="9_mqr4q"]
+[ext_resource type="PackedScene" uid="uid://c7sw5uyd18on0" path="res://Scenes/Objects/Burger.tscn" id="9_qkunt"]
+[ext_resource type="PackedScene" uid="uid://dp28pygy0vsoi" path="res://Scenes/Enviroment/Cartel.tscn" id="10_ieau2"]
+[ext_resource type="PackedScene" uid="uid://gx5p7pqsgqce" path="res://Scenes/Objects/Burger2.tscn" id="10_mqr4q"]
+[ext_resource type="PackedScene" uid="uid://dkfer557oaof3" path="res://Scenes/Objects/BottleKetchupRev.tscn" id="10_xd2jx"]
+[ext_resource type="PackedScene" uid="uid://dkbn7hvm8cl8v" path="res://Scenes/Enviroment/Park_Bench_2.tscn" id="11_dwaka"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ub0k5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7yla"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7yla"]
+
+[node name="TestEnviroment" type="Node3D" unique_id=601047768]
+
+[node name="HUD" parent="." unique_id=735368114 node_paths=PackedStringArray("player", "delivery_manager") instance=ExtResource("1_1da10")]
+player = NodePath("../Player")
+delivery_manager = NodePath("../DeliveryManager")
+
+[node name="DeliveryManager" type="Node" parent="." unique_id=1169587996]
+script = ExtResource("2_h443k")
+
+[node name="DeliveryZone" parent="." unique_id=266989768 instance=ExtResource("3_qkunt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, 0)
+collision_mask = 2
+
+[node name="Player" parent="." unique_id=905873060 instance=ExtResource("4_mqr4q")]
+transform = Transform3D(-0.6855574, 0, 0.7280186, 0, 1, 0, -0.72801864, 0, -0.68555737, 0.0010807514, 0, 0.0073207617)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=241266606]
+collision_layer = 4
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=365224342]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ub0k5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1820760427]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_b7yla")
+
+[node name="ZoneA" type="MeshInstance3D" parent="." unique_id=2061305110]
+transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 8, -10, 0.5, 0)
+material_override = ExtResource("5_dwaka")
+mesh = SubResource("BoxMesh_b7yla")
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=1480649239]
+
+[node name="Boxes" type="Node3D" parent="." unique_id=1240218207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.030045, 0.97177505, 2.0377593)
+
+[node name="ObjectM" parent="Boxes" unique_id=266873408 instance=ExtResource("7_43nsw")]
+
+[node name="ObjectM2" parent="Boxes" unique_id=324309910 instance=ExtResource("7_43nsw")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 5.378908, 1.6530652, 2.2986212)
+
+[node name="ObjectM3" parent="Boxes" unique_id=1179799208 instance=ExtResource("7_43nsw")]
+transform = Transform3D(0.9369348, 0, -0.34950405, 0, 1, 0, 0.34950405, 0, 0.9369348, -0.63068867, 1.785325, -3.0037122)
+
+[node name="Burger" parent="Boxes" unique_id=232812814 instance=ExtResource("9_qkunt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.030045, -0.1335926, 5.294919)
+object_name = "Burger"
+
+[node name="Burger2" parent="Boxes" unique_id=2010345946 instance=ExtResource("9_qkunt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.141717, 1.0224664, 7.8757434)
+
+[node name="BottleKetchup" parent="Boxes" unique_id=1285641437 instance=ExtResource("9_mqr4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.976669, 0.91536665, 7.8792024)
+
+[node name="Burguer_rev" parent="Boxes" unique_id=2088188800 instance=ExtResource("9_43nsw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9370327, 0, 3.2359695)
+
+[node name="BottleKetchup_rev" parent="Boxes" unique_id=2086799781 instance=ExtResource("10_xd2jx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9500995, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=471127515]
+transform = Transform3D(1, 0, 0, 0, 0.88960725, 0.45672637, 0, -0.45672637, 0.88960725, -608.90985, 3.2016644, 8.755216)
+
+[node name="FoodTrock" parent="." unique_id=332734591 instance=ExtResource("8_h443k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3181953, 10.871656)
+
+[node name="Cartel" parent="FoodTrock" unique_id=715022858 instance=ExtResource("10_ieau2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2887588, 0.81672096, 0)
+
+[node name="Node3D" parent="FoodTrock" unique_id=335196614 instance=ExtResource("10_ieau2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8298028, 0.7235434, -1.2190266)
+
+[node name="Burger2" parent="." unique_id=1964525590 instance=ExtResource("10_mqr4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4432166, 1.9944472, 9.769757)
+
+[node name="Park_Bench" parent="." unique_id=351345738 instance=ExtResource("11_dwaka")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.005, 1.25, 3.3821454)
+
+[node name="DeliveryZone2" parent="Park_Bench" unique_id=2124796912 instance=ExtResource("3_qkunt")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.3344332, 0.32193506, -0.23473775)
+collision_mask = 2
+release_object_on_delivery = false
+allow_pickup_after_delivery = true
+accepted_object_names = Array[String](["Burger"])
