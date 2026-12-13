@@ -13,10 +13,19 @@
 [ext_resource type="PackedScene" uid="uid://gx5p7pqsgqce" path="res://Scenes/Objects/Burger2.tscn" id="10_mqr4q"]
 [ext_resource type="PackedScene" uid="uid://dkfer557oaof3" path="res://Scenes/Objects/BottleKetchupRev.tscn" id="10_xd2jx"]
 [ext_resource type="PackedScene" uid="uid://dkbn7hvm8cl8v" path="res://Scenes/Enviroment/Park_Bench_2.tscn" id="11_dwaka"]
+[ext_resource type="PackedScene" uid="uid://d3r1ujonyk528" path="res://Scenes/ObjectsEnviroment/Tree1.tscn" id="14_xd2jx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ub0k5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b7yla"]
+
+[sub_resource type="Curve3D" id="Curve3D_xd2jx"]
+bake_interval = 30.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 4.243491, 0, 9.892779, 0, 0, 0, 0, 0, 0, -4.538445, 0, 9.429052, 0, 0, 0, 0, 0, 0, -6.2847295, 0, 0.38258314, 0, 0, 0, 0, 0, 0, -3.441855, 0, -6.7186112, 0, 0, 0, 0, 0, 0, 5.5825276, 0, -8.68099, 0, 0, 0, 0, 0, 0, 10.676309, 9.536743e-07, -5.4863033, 0, 0, 0, 0, 0, 0, 11.204613, 1.1920929e-06, 1.1109915),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
 
 [node name="TestEnviroment" type="Node3D" unique_id=601047768]
 
@@ -69,25 +78,16 @@ object_name = "Burger"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.141717, 1.0224664, 7.8757434)
 
 [node name="BottleKetchup" parent="Boxes" unique_id=1285641437 instance=ExtResource("9_mqr4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.976669, 0.91536665, 7.8792024)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.698873, 0.91536665, 1.1216598)
 
 [node name="Burguer_rev" parent="Boxes" unique_id=2088188800 instance=ExtResource("9_43nsw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9370327, 0, 3.2359695)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4192047, 0.7648132, 4.8235645)
 
 [node name="BottleKetchup_rev" parent="Boxes" unique_id=2086799781 instance=ExtResource("10_xd2jx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9500995, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=471127515]
 transform = Transform3D(1, 0, 0, 0, 0.88960725, 0.45672637, 0, -0.45672637, 0.88960725, -608.90985, 3.2016644, 8.755216)
-
-[node name="FoodTrock" parent="." unique_id=332734591 instance=ExtResource("8_h443k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3181953, 10.871656)
-
-[node name="Cartel" parent="FoodTrock" unique_id=715022858 instance=ExtResource("10_ieau2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2887588, 0.81672096, 0)
-
-[node name="Node3D" parent="FoodTrock" unique_id=335196614 instance=ExtResource("10_ieau2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8298028, 0.7235434, -1.2190266)
 
 [node name="Burger2" parent="." unique_id=1964525590 instance=ExtResource("10_mqr4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4432166, 1.9944472, 9.769757)
@@ -115,3 +115,26 @@ collision_mask = 2
 release_object_on_delivery = false
 allow_pickup_after_delivery = true
 accepted_object_names = Array[String](["Burger"])
+
+[node name="Tree1" parent="." unique_id=802534857 instance=ExtResource("14_xd2jx")]
+transform = Transform3D(1.2412955, 0, 2.7311509, 0, 3, 0, -2.7311509, 0, 1.2412955, 8.546258, 0, 7.255929)
+
+[node name="FoodTruckPath" type="Path3D" parent="." unique_id=1431172814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.562471, 3.168334, 0.9031706)
+curve = SubResource("Curve3D_xd2jx")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="FoodTruckPath" unique_id=1825812134]
+transform = Transform3D(-0.99678105, -1.6475863e-07, -0.07982103, -1.6239771e-07, 0.9999944, -3.6022502e-08, 0.07982103, -2.2944954e-08, -0.99678105, 11.204614, 1.1920929e-06, 1.1109915)
+progress = 49.48996
+
+[node name="FoodTruck2" parent="FoodTruckPath/PathFollow3D" unique_id=332734591 node_paths=PackedStringArray("delivery_manager", "path_follow", "tree_animation") instance=ExtResource("8_h443k")]
+transform = Transform3D(6.3329935e-08, 6.661339e-16, -1.0000027, 7.993606e-15, 1, 1.110223e-15, 1.0000027, 5.2735602e-15, 6.3329935e-08, 0.10109997, -1.9126914, -1.2506427)
+delivery_manager = NodePath("../../../DeliveryManager")
+path_follow = NodePath("..")
+tree_animation = NodePath("../../../Tree1")
+
+[node name="Cartel" parent="FoodTruckPath/PathFollow3D/FoodTruck2" unique_id=715022858 instance=ExtResource("10_ieau2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2887588, 0.81672096, 0)
+
+[node name="Node3D" parent="FoodTruckPath/PathFollow3D/FoodTruck2" unique_id=335196614 instance=ExtResource("10_ieau2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8298028, 0.7235434, -1.2190266)

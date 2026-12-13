@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdvndtiy5g3mn"]
+
+[ext_resource type="Material" uid="uid://cegp8xeoc3hhx" path="res://Materials/Objects/TyreSmockParticle_material.tres" id="1_ixocl"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hc763"]
+particle_flag_align_y = true
+spread = 180.0
+initial_velocity_min = 38.66
+initial_velocity_max = 56.73
+
+[sub_resource type="SphereMesh" id="SphereMesh_ub0k5"]
+material = ExtResource("1_ixocl")
+
+[node name="TyreSmockParticles" type="Node3D" unique_id=328192458]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1669395890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020560026, 0, 0.0011230707)
+amount = 60
+lifetime = 0.08
+explosiveness = 0.65
+process_material = SubResource("ParticleProcessMaterial_hc763")
+draw_passes = 2
+draw_pass_1 = SubResource("SphereMesh_ub0k5")
+draw_pass_2 = null

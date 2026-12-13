@@ -6,6 +6,9 @@ extends Node
 signal progress_changed(delivered_count: int, total_count: int)
 signal progress_data_changed(progress_data: Dictionary)
 
+#Se emite cuando se han completado todos los objetivos de entrega.
+signal all_deliveries_completed
+
 
 # Configuración manual de las cantidades necesarias para cada tipo de objeto.
 # La clave debe coincidir con el object_name definido en ObjectM.
@@ -19,6 +22,9 @@ signal progress_data_changed(progress_data: Dictionary)
 # Progreso general de todos los objetos.
 var delivered_count: int = 0
 var total_count: int = 0
+
+# Evita que el evento de finalización se ejecute más de una vez.
+var completion_event_started: bool = false
 
 # Guarda la cantidad de objetos entregados de cada tipo.
 var delivered_by_type: Dictionary = {}
@@ -114,6 +120,9 @@ func update_global_progress() -> void:
 
 
 func emit_progress_updates() -> void:
+	# Comprueba si se han completado todos los objetivos.
+	check_all_deliveries_completed()
+
 	# Mantiene la señal anterior para que el HUD actual siga funcionando.
 	progress_changed.emit(delivered_count, total_count)
 
@@ -132,3 +141,21 @@ func get_progress_data() -> Dictionary:
 		}
 
 	return progress_data
+
+
+
+func check_all_deliveries_completed() -> void:
+	# Evita iniciar el evento más de una vez.
+	if completion_event_started:
+		return
+
+	# Evita considerar completada una misión sin objetivos.
+	if total_count <= 0:
+		return
+
+	# Comprueba si se han alcanzado todos los objetivos.
+	if delivered_count >= total_count:
+		completion_event_started = true
+
+		# Comunica que todos los objetivos han sido completados.
+		all_deliveries_completed.emit()

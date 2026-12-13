@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d3r1ujonyk528"]
+
+[ext_resource type="ArrayMesh" uid="uid://w6e6yx2hqa8q" path="res://Assets/Models/Enviroment/Tree-2 by Marc Solà - cRipmFHCEVU/model.obj" id="1_3q86d"]
+[ext_resource type="Script" uid="uid://dm3lbdssivq80" path="res://Scripts/Enviroment/TreeAnimation.gd" id="1_vbnrd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub0k5"]
+
+[node name="Tree1" type="Node3D" unique_id=802534857]
+script = ExtResource("1_vbnrd")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1882270896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14586997, 1.7072875, 0.2584803)
+mesh = ExtResource("1_3q86d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=54009303]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1833929441]
+transform = Transform3D(0.3, 0, 0, 0, 1.9695979, -0.05210938, 0, 0.34739584, 0.2954397, 0, 0.9500598, 0.10442245)
+shape = SubResource("BoxShape3D_ub0k5")

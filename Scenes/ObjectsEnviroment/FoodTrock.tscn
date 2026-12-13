@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://k86c5pkpdf80"]
 
+[ext_resource type="Script" uid="uid://5pkxjt5x72j" path="res://Scripts/Enviroment/FoodTruck.gd" id="1_4y1qh"]
 [ext_resource type="PackedScene" uid="uid://cdywbcunr2jx1" path="res://Assets/Models/Enviroment/Open Truck by yang leo - a9BBXYUpw2g.glb" id="1_ud77g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4y1qh"]
@@ -7,7 +8,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_yv0lp"]
 size = Vector3(1, 1.355957, 1)
 
-[node name="Node3D" type="Node3D" unique_id=332734591]
+[node name="FoodTruck" type="Node3D" unique_id=332734591]
+script = ExtResource("1_4y1qh")
 
 [node name="Open Truck by yang leo - a9BBXYUpw2g" parent="." unique_id=183584609 instance=ExtResource("1_ud77g")]
 
