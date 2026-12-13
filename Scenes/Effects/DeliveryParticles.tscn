@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ddojt87btgy70"]
+
+[ext_resource type="Material" uid="uid://igl1fq2xd00f" path="res://Materials/Objects/DeliveryParticle_material.tres" id="1_3axtw"]
+[ext_resource type="Script" uid="uid://bvkn6lmg44q5a" path="res://Scripts/Effects/DeliveryParticles.gd" id="1_b0rwj"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3axtw"]
+particle_flag_align_y = true
+spread = 180.0
+initial_velocity_min = 15.0
+initial_velocity_max = 18.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_b0rwj"]
+material = ExtResource("1_3axtw")
+radius = 0.2
+height = 0.4
+
+[node name="DeliveryParticles" type="Node3D" unique_id=2125102435]
+transform = Transform3D(0.505, 0, 0, 0, 0.505, 0, 0, 0, 0.505, 0, 0, 0)
+script = ExtResource("1_b0rwj")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1991930879]
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_3axtw")
+draw_pass_1 = SubResource("SphereMesh_b0rwj")

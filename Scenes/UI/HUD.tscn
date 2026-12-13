@@ -18,13 +18,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="EnviromentHud" parent="Interface" unique_id=979752918 instance=ExtResource("3_xaom8")]
+[node name="EnviromentHUD" parent="Interface" unique_id=979752918 instance=ExtResource("3_xaom8")]
 layout_mode = 0
 
 [node name="ObjectHUD" parent="Interface" unique_id=938364140 instance=ExtResource("1_omqfp")]
 layout_mode = 1
-offset_top = 51.0
-offset_bottom = 51.0
 
 [node name="InteractionHUD" parent="Interface" unique_id=208721092 instance=ExtResource("4_4bm6u")]
 layout_mode = 1

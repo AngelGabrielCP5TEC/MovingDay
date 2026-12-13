@@ -26,7 +26,10 @@ func try_hold_object(
 	#El objeto recibe el hold point y aplica las fuerzas necesarias para moverlo ahí
 	held_object.start_holding(hold_point, player)
 	#Si el objeto se entrega, el controlador decide si debe soltarlo.
-	held_object.delivered.connect(_on_object_delivered)
+	
+	# Evita conectar varias veces la misma señal al mismo método.
+	if not object.delivered.is_connected(_on_object_delivered):
+		object.delivered.connect(_on_object_delivered)
 
 	held_object_changed.emit(held_object)
 

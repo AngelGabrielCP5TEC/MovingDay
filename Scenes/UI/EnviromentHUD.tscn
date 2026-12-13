@@ -19,9 +19,13 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="SectionTitle" type="Label" parent="DeliveryInfo/Content" unique_id=398326473]
+visible = false
 layout_mode = 2
 text = "Progreso de mudanza"
 
 [node name="DeliveredCount" type="Label" parent="DeliveryInfo/Content" unique_id=1957793691]
 layout_mode = 2
 text = "Progreso: 0 / 0"
+
+[node name="ProgressContainer" type="VBoxContainer" parent="DeliveryInfo/Content" unique_id=656245786]
+layout_mode = 2

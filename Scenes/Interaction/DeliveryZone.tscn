@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bmm4tdd2irui8"]
 
 [ext_resource type="Script" uid="uid://scpeuo5v3ewg" path="res://Scripts/Interaction/DeliveryZone.gd" id="1_8yx47"]
+[ext_resource type="PackedScene" uid="uid://ddojt87btgy70" path="res://Scenes/Effects/DeliveryParticles.tscn" id="2_f4vah"]
 [ext_resource type="Material" uid="uid://dkwuq603t10f5" path="res://Materials/DeliveryZone_material.tres" id="2_osli8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ub0k5"]
@@ -14,6 +15,7 @@ material = SubResource("StandardMaterial3D_6c1v5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6033684, 0)
 collision_layer = 0
 script = ExtResource("1_8yx47")
+delivery_particles_scene = ExtResource("2_f4vah")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=976677498]
 transform = Transform3D(8, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0)

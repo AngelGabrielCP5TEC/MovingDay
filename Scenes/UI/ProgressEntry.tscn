@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b26n5y184olis"]
+
+[ext_resource type="Script" uid="uid://c6hwa828rbivl" path="res://Scripts/UI/ProgressEntry.gd" id="1_kvbdj"]
+
+[node name="ProgressEntry" type="VBoxContainer" unique_id=111027392]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_kvbdj")
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=14617124]
+layout_mode = 2
+
+[node name="ObjectName" type="Label" parent="Header" unique_id=1569218478]
+layout_mode = 2
+text = "Box: "
+
+[node name="ProgressCount" type="Label" parent="Header" unique_id=780342364]
+layout_mode = 2
+text = "0/0"
+horizontal_alignment = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=754464539]
+layout_mode = 2
+rounded = true

@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal selected_object_changed(object: ObjectM)
 signal delivery_progress_changed(delivered_count: int, total_count: int)
+signal progress_data_changed(progress_data: Dictionary)
 
 @export_group("Game References")
 @export var player: CharacterBody3D
@@ -39,14 +40,18 @@ func _ready() -> void:
 	if delivery_manager == null:
 		push_error("DeliveryManager has not been assigned.")
 	else:
-		print("Conectando DeliveryManager...")
-		delivery_manager.progress_changed.connect(
-			_on_delivery_progress_changed
-		)
+		# Conecta las señales que comunican el progreso general e individual.
+		delivery_manager.progress_changed.connect(_on_delivery_progress_changed)
+		delivery_manager.progress_data_changed.connect(_on_progress_data_changed)
 
+		# Recupera el progreso inicial para mostrarlo desde el comienzo.
 		_on_delivery_progress_changed(
 			delivery_manager.delivered_count,
 			delivery_manager.total_count
+		)
+
+		_on_progress_data_changed(
+			delivery_manager.get_progress_data()
 		)
 	
 	hold_controller = player_camera.get_node_or_null("HoldController")
@@ -126,3 +131,7 @@ func update_interaction_actions() -> void:
 			})
 
 	interaction_actions_changed.emit(actions)
+
+func _on_progress_data_changed(progress_data: Dictionary) -> void:
+	# Comunica los datos individuales de progreso a los elementos del HUD.
+	progress_data_changed.emit(progress_data)
